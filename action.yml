@@ -60,11 +60,11 @@ runs:
   using: "composite"
   steps:
     - name: Set up Cloud SDK
-      uses: google-github-actions/setup-gcloud@v2
+      uses: google-github-actions/setup-gcloud@v3
       with:
         version: 499.0.0
       if: ${{ inputs.source_registry == 'gcp' || inputs.target_registry == 'gcp' }}
-    - uses: google-github-actions/auth@v2
+    - uses: google-github-actions/auth@v3
       with:
         workload_identity_provider: ${{ inputs.source_workload_identity_provider }}
         service_account: ${{ inputs.source_service_account }}
@@ -94,7 +94,7 @@ runs:
           helm registry login --username AWS --password-stdin "${SOURCE_AWS_ACCOUNT_ID}.dkr.ecr.${{ inputs.source_region }}.amazonaws.com"
         helm pull "oci://${SOURCE_AWS_ACCOUNT_ID}.dkr.ecr.${{ inputs.source_region }}.amazonaws.com/${{ inputs.chart_name }}" --version "${{ inputs.chart_version }}"
       if: ${{ inputs.source_registry == 'aws' }}
-    - uses: google-github-actions/auth@v2
+    - uses: google-github-actions/auth@v3
       with:
         workload_identity_provider: ${{ inputs.target_workload_identity_provider }}
         service_account: ${{ inputs.target_service_account }}
